@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz IELTS Vocabulary</title>
+  <style>
+    body { font-family: Arial; background: #ecf0f1; margin: 0; }
+    #game { max-width: 800px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 0 15px #aaa; text-align: center; }
+    h1 { color: #2c3e50; }
+    .question { font-size: 22px; margin: 20px 0; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    button { padding: 15px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    button:hover { opacity: 0.85; }
+    .correct { background: #27ae60; color: white; }
+    .wrong { background: #c0392b; color: white; }
+    .neutral { background: #2980b9; color: white; }
+    #score { margin-top: 20px; font-size: 20px; }
+    #progress { margin-top: 10px; font-size: 16px; color: #555; }
+    #startBtn { background: #e67e22; color: white; padding: 15px 30px; font-size: 20px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h1>🎮 Quiz IELTS Vocabulary</h1>
+    <div id="quiz">
+      <button id="startBtn" onclick="startGame()">Bắt đầu chơi</button>
+    </div>
+    <div id="score"></div>
+    <div id="progress"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "‘Significant’ gần nghĩa nhất với:", options: ["Small","Important","Easy","Funny"], answer: "Important" },
+      { q: "Pollution has a negative ______ on the environment.", options: ["Effect","Affect","Effort","Affection"], answer: "Effect" },
+      { q: "‘Increase’ có nghĩa là:", options: ["Giảm xuống","Tăng lên","Giữ nguyên","Loại bỏ"], answer: "Tăng lên" },
+      { q: "‘Challenge’ gần nghĩa nhất với:", options: ["Problem","Opportunity","Celebration","Solution"], answer: "Problem" },
+      { q: "Students are encouraged to ______ their critical thinking skills.", options: ["Develop","Destroy","Ignore","Reduce"], answer: "Develop" },
+      { q: "‘Consume’ có nghĩa là:", options: ["Ăn/uống","Tạo ra","Giảm thiểu","Phân tích"], answer: "Ăn/uống" },
+      { q: "‘Benefit’ đồng nghĩa với:", options: ["Advantage","Disadvantage","Problem","Risk"], answer: "Advantage" },
+      { q: "The government should ______ more money in education.", options: ["Invest","Waste","Ignore","Remove"], answer: "Invest" },
+      { q: "‘Maintain’ có nghĩa là:", options: ["Giữ vững","Phá hủy","Tăng tốc","Ngăn cản"], answer: "Giữ vững" },
+      { q: "Technology has ______ the way people communicate.", options: ["Changed","Ignored","Reduced","Destroyed"], answer: "Changed" },
+      { q: "‘Require’ gần nghĩa nhất với:", options: ["Need","Offer","Suggest","Avoid"], answer: "Need" },
+      { q: "Exercise can ______ stress.", options: ["Reduce","Increase","Ignore","Cause"], answer: "Reduce" },
+      { q: "‘Global’ có nghĩa là:", options: ["Liên quan đến thế giới","Liên quan đến địa phương","Liên quan đến cá nhân","Liên quan đến gia đình"], answer: "Liên quan đến thế giới" },
+      { q: "‘Research’ đồng nghĩa với:", options: ["Study","Party","Travel","Game"], answer: "Study" },
+      { q: "Parents play an important ______ in children’s education.", options: ["Role","Risk","Rule","Rate"], answer: "Role" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function startGame() {
+      current = 0;
+      score = 0;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        document.getElementById("quiz").innerHTML = `
+          <div class="question">${q.q}</div>
+          <div class="options">
+            ${q.options.map(opt => `<button class="neutral" onclick="checkAnswer(this, '${opt}')">${opt}</button>`).join("")}
+          </div>
+        `;
+        document.getElementById("progress").innerText = `Câu ${current+1}/${questions.length}`;
+        document.getElementById("score").innerText = `Điểm: ${score}`;
+      } else {
+        document.getElementById("quiz").innerHTML = "<h2>🎉 Hoàn thành quiz!</h2>";
+        document.getElementById("score").innerText = `Tổng điểm: ${score}/${questions.length}`;
+        document.getElementById("progress").innerText = "";
+      }
+    }
+
+    function checkAnswer(btn, selected) {
+      const correct = questions[current].answer;
+      if (selected === correct) {
+        score++;
+        btn.className = "correct";
+      } else {
+        btn.className = "wrong";
+      }
+      setTimeout(() => {
+        current++;
+        loadQuestion();
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
